@@ -9,7 +9,6 @@ import { createMemoryRouter } from 'react-router';
 import useAppStore from '@/global_state';
 import type { UserInfo } from '@/global_state';
 import appRoutes from '@/core/common/data/appRoutes';
-import { featureFlags } from '@/core/constants/featureFlags';
 
 vi.mock('react-i18next', () => ({
 	useTranslation: () => ({ t: (key: string) => key }),
@@ -96,7 +95,7 @@ function seedLayoutUser(overrides: Partial<UserInfo> = {}) {
 	useAppStore.setState({
 		authenticatedUser: { ...defaultLayoutUser, ...overrides },
 		isAuthenticated: true,
-		featureFlags: { [featureFlags.TILESHARE_TAB]: true },
+		featureFlags: {},
 	});
 }
 
@@ -110,7 +109,7 @@ describe('AppLayout', () => {
 		});
 	});
 
-	it('renders header with logo and nav links', () => {
+	it('renders header with logo and nav links without feature flags', () => {
 		seedLayoutUser();
 
 		renderWithProviders(<AppLayout />);

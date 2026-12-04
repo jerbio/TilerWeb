@@ -12,12 +12,6 @@ import { CalendarSearchUnavailableError } from '@/core/common/types/errors';
 import { Actions } from '@/core/constants/enums';
 import dayjs from 'dayjs';
 
-// Feature flag is mutable per-test so we can exercise both on and off.
-const flagState = vi.hoisted(() => ({ value: true }));
-vi.mock('@/hooks/useFlag', () => ({
-	useFlag: () => flagState.value,
-}));
-
 const mockSearchMultiSource = vi.fn();
 const mockSetCalendarEventAsNow = vi.fn();
 const mockMarkCalendarEventComplete = vi.fn();
@@ -175,7 +169,6 @@ const input = () => screen.getByPlaceholderText('Search for a tile/block...');
 describe('SearchBar multi-source (Phase 4)', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		flagState.value = true;
 	});
 
 	it('renders a source badge and connected-account context per item (S4-3)', async () => {
@@ -639,7 +632,6 @@ describe('SearchBar multi-source (Phase 4)', () => {
 	});
 
 	it('uses GA search even when the removed feature flag is absent', async () => {
-		flagState.value = false;
 		mockSearchMultiSource.mockResolvedValue({
 			items: [tilerItem],
 			sources: [],

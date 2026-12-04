@@ -41,8 +41,6 @@ import TileshareList from './pages/app/tileshare/TileshareList';
 import TileshareInvitePage from './pages/app/tileshare/TileshareInvitePage';
 import TiletteDetailPage from './pages/app/tileshare/TiletteDetailPage';
 import TileshareDashboardPage from './pages/app/tileshare/TileShareDashboard';
-import { FlaggedRoute } from './core/auth/FlaggedRoute';
-import { featureFlags } from './core/constants/featureFlags';
 import { AdminRoute } from './core/auth/AdminRoute';
 import AdminLayout from './pages/admin/AdminLayout';
 import FeatureFlagsAdmin from './pages/admin/feature-flags/FeatureFlagsAdmin';
@@ -163,63 +161,51 @@ const App: React.FC = () => {
 									<Route element={<AppLayout />}>
 										<Route path={Routes.Timeline} element={<Timeline />} />
 										<Route
-											element={
-												<FlaggedRoute flag={featureFlags.TILESHARE_TAB} />
-											}
+											path={Routes.Tileshare.root}
+											element={<TileshareDashboardPage />}
 										>
 											<Route
-												path={Routes.Tileshare.root}
-												element={<TileshareDashboardPage />}
-											>
-												<Route
-													index
-													element={<Navigate to="projects" replace />}
-												/>
-												<Route
-													path="projects"
-													element={<TileshareList />}
-												/>
-												<Route
-													path="inbox"
-													element={
-														<Navigate
-															to={Routes.Tileshare.list}
-															replace
-														/>
-													}
-												/>
-												<Route
-													path="outbox"
-													element={
-														<Navigate
-															to={`${Routes.Tileshare.list}?createdByMe=1`}
-															replace
-														/>
-													}
-												/>
-												<Route
-													path="invitations"
-													element={<TileShareInvitations />}
-												/>
-												<Route
-													path="activity"
-													element={
-														<Navigate
-															to={`${Routes.Tileshare.list}?activities=1`}
-															replace
-														/>
-													}
-												/>
-											</Route>
+												index
+												element={<Navigate to="projects" replace />}
+											/>
+											<Route path="projects" element={<TileshareList />} />
 											<Route
-												path={Routes.Tileshare.detail.pattern}
-												element={<TileshareDetailPage />}
+												path="inbox"
+												element={
+													<Navigate to={Routes.Tileshare.list} replace />
+												}
 											/>
 											<Route
-												path={Routes.Tileshare.tilette.pattern}
-												element={<TiletteDetailPage />}
+												path="outbox"
+												element={
+													<Navigate
+														to={`${Routes.Tileshare.list}?createdByMe=1`}
+														replace
+													/>
+												}
+											/>
+											<Route
+												path="invitations"
+												element={<TileShareInvitations />}
+											/>
+											<Route
+												path="activity"
+												element={
+													<Navigate
+														to={`${Routes.Tileshare.list}?activities=1`}
+														replace
+													/>
+												}
 											/>
 										</Route>
+										<Route
+											path={Routes.Tileshare.detail.pattern}
+											element={<TileshareDetailPage />}
+										/>
+										<Route
+											path={Routes.Tileshare.tilette.pattern}
+											element={<TiletteDetailPage />}
+										/>
 										<Route path={Routes.Settings} element={<SettingsLayout />}>
 											<Route
 												index

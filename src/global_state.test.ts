@@ -4,7 +4,7 @@ import useAppStore from '@/global_state';
 
 /**
  * Regression test: on a hard refresh / direct navigation to a feature-flagged
- * route (e.g. /tileshare/:id), checkAuth previously cleared isAuthLoading
+ * route, checkAuth previously cleared isAuthLoading
  * *before* the feature flags finished loading (fire-and-forget). FlaggedRoute
  * gates on isAuthLoading, so during that window it read the flag as off and
  * bounced the user to its redirectTo (/timeline) even though the flag was on.
@@ -79,13 +79,13 @@ describe('checkAuth feature-flag loading order', () => {
 
 		// Now deliver the flags and let checkAuth finish.
 		await act(async () => {
-			resolveFlags({ Content: { flags: { 'tile-share-tab': true } }, Error: null });
+			resolveFlags({ Content: { flags: { 'test-feature': true } }, Error: null });
 			await checkPromise;
 		});
 
 		expect(useAppStore.getState().isAuthLoading).toBe(false);
 		expect(useAppStore.getState().isAuthenticated).toBe(true);
-		expect(useAppStore.getState().featureFlags).toEqual({ 'tile-share-tab': true });
+		expect(useAppStore.getState().featureFlags).toEqual({ 'test-feature': true });
 	});
 
 	it('still clears isAuthLoading if the flag fetch fails (flags stay at defaults)', async () => {

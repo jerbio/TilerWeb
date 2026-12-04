@@ -2,13 +2,11 @@ import Logo from '@/core/common/components/icons/logo';
 import ProfileSheet from '@/core/common/components/profile_sheet';
 import appRoutes from '@/core/common/data/appRoutes';
 import appLayoutConfig from '@/core/constants/app_layout_config';
-import { useFlag } from '@/hooks/useFlag';
 import useAppStore from '@/global_state';
 import { User } from 'lucide-react';
 import React, { useRef, useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import styled from 'styled-components';
-import { featureFlags } from '@/core/constants/featureFlags';
 import LocationSelector from '@/components/location/LocationSelector';
 
 const AppLayout: React.FC = () => {
@@ -40,7 +38,6 @@ const AppLayout: React.FC = () => {
 
 	const authenticatedUser = useAppStore((state) => state.authenticatedUser);
 	const { pathname } = useLocation();
-	const tileshareEnabled = useFlag(featureFlags.TILESHARE_TAB);
 
 	return (
 		<Container>
@@ -52,25 +49,23 @@ const AppLayout: React.FC = () => {
 					<LocationSelector />
 				</HeaderLeft>
 				<HeaderRight>
-					{tileshareEnabled && (
-						<Navigation>
-							{appRoutes.map((route, index) => (
-								<React.Fragment key={route.name}>
-									<Link
-										to={route.path}
-										aria-label={route.name}
-										style={{ textDecoration: 'none' }}
-									>
-										<NavigationLink active={pathname.startsWith(route.path)}>
-											<span>{route.name}</span>
-											{route.icon}
-										</NavigationLink>
-									</Link>
-									{index === appRoutes.length - 1 ? null : <Separator />}
-								</React.Fragment>
-							))}
-						</Navigation>
-					)}
+					<Navigation>
+						{appRoutes.map((route, index) => (
+							<React.Fragment key={route.name}>
+								<Link
+									to={route.path}
+									aria-label={route.name}
+									style={{ textDecoration: 'none' }}
+								>
+									<NavigationLink active={pathname.startsWith(route.path)}>
+										<span>{route.name}</span>
+										{route.icon}
+									</NavigationLink>
+								</Link>
+								{index === appRoutes.length - 1 ? null : <Separator />}
+							</React.Fragment>
+						))}
+					</Navigation>
 					<ProfileTrigger
 						ref={triggerRef}
 						onClick={() => setProfileSheetOpen(!profileSheetOpen)}
